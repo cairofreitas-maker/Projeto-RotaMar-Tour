@@ -8,146 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
-<style>
-:root {
-  --navy: #062c4d;
-  --navy-2: #0a4268;
-  --ocean: #0e86b4;
-  --turq: #45c5e8;
-  --sun: #f28c28;
-  --sun-dark: #c96d10;
-  --bg: #f4f8fc;
-  --ink: #17324d;
-  --muted: #5a6f83;
-  --line: #d5e1ea;
-  --radius: 14px;
-  --head: "Sora", "Segoe UI", Arial, sans-serif;
-  --body: "Nunito Sans", "Segoe UI", Arial, sans-serif;
-}
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 80px; }
-body { font-family: var(--body); background: var(--bg); color: var(--ink); line-height: 1.6; }
-h1, h2, h3 { font-family: var(--head); line-height: 1.2; }
-img { max-width: 100%; display: block; }
-:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
-.skip { position: absolute; left: -999px; background: #fff; padding: 10px 16px; z-index: 100; }
-.skip:focus { left: 10px; top: 10px; }
-
-/* Cabeçalho */
-header { position: sticky; top: 0; z-index: 50; background: var(--navy); color: #fff; }
-.bar { display: flex; justify-content: space-between; align-items: center; padding: 14px 7%; }
-.logo { font-family: var(--head); font-size: 24px; font-weight: 800; color: #fff; text-decoration: none; }
-.logo span { color: var(--turq); }
-nav { display: flex; gap: 6px; }
-nav a { color: #fff; text-decoration: none; font-weight: 700; padding: 8px 12px; border-radius: 8px; }
-nav a:hover { background: #ffffff1f; }
-.menu-btn { display: none; background: none; border: 2px solid #ffffff55; color: #fff; border-radius: 8px; padding: 6px 12px; font-size: 18px; cursor: pointer; }
-
-/* Botões */
-.btn { display: inline-block; background: var(--sun); color: #1d1100; padding: 13px 24px; border: 0; border-radius: 10px; font: 700 16px var(--body); text-decoration: none; cursor: pointer; transition: background .2s, transform .2s; }
-.btn:hover { background: #ffa143; transform: translateY(-2px); }
-.btn.alt { background: var(--ocean); color: #fff; }
-.btn.alt:hover { background: #0a6d94; }
-.btn.ghost { background: transparent; border: 2px solid var(--ocean); color: var(--ocean); }
-.btn.ghost:hover { background: var(--ocean); color: #fff; }
-
-section { padding: 72px 8%; }
-.title { text-align: center; margin-bottom: 36px; }
-.title h2 { font-size: clamp(26px, 4vw, 34px); color: var(--navy); margin-bottom: 8px; }
-.title p { color: var(--muted); }
-
-/* Hero + busca */
-.hero { padding: 90px 8% 130px; color: #fff; background:
-  linear-gradient(90deg, rgba(3,32,58,.93), rgba(3,32,58,.4)),
-  url("https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1600&q=80") center/cover, var(--navy); }
-.hero h1 { font-size: clamp(32px, 5.2vw, 54px); max-width: 640px; margin-bottom: 18px; }
-.hero p { font-size: 18px; max-width: 560px; margin-bottom: 26px; }
-.search-wrap { padding: 0 8%; margin-top: -80px; position: relative; }
-.search { background: #fff; max-width: 960px; margin: auto; padding: 28px; border-radius: 18px; box-shadow: 0 12px 40px #062c4d2a; }
-.search h2 { font-size: 22px; margin-bottom: 18px; color: var(--navy); }
-.form-grid { display: grid; grid-template-columns: 1fr auto 1fr 1fr; gap: 14px; align-items: end; }
-.field { display: flex; flex-direction: column; gap: 6px; }
-.field label { font-weight: 700; font-size: 14px; }
-.field input, .field select, .contact input, .contact textarea { padding: 13px; border: 1px solid var(--line); border-radius: 8px; width: 100%; font: 16px var(--body); background: #fff; color: var(--ink); }
-.swap { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: #fff; font-size: 20px; cursor: pointer; color: var(--ocean); }
-.swap:hover { background: #e9f7fc; }
-.search .btn { grid-column: 1 / -1; }
-.result { margin-top: 18px; padding: 16px 18px; border-radius: 10px; background: #e9f7fc; border-left: 5px solid var(--ocean); display: none; }
-.result.error { background: #fff1e6; border-color: var(--sun); }
-.times { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
-.times span { background: #fff; border: 1px solid var(--line); padding: 5px 12px; border-radius: 20px; font-weight: 700; }
-.result small { color: var(--muted); }
-
-/* Cartões */
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; max-width: 1100px; margin: auto; }
-.card { background: #fff; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); display: flex; flex-direction: column; }
-.card img, .card .ph { width: 100%; height: 180px; object-fit: cover; }
-.ph { display: grid; place-items: center; font-size: 56px; background: linear-gradient(135deg, var(--navy-2), var(--turq)); }
-.card-body { padding: 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
-.card-body h3 { color: var(--navy); font-size: 19px; }
-.card-body p { color: var(--muted); flex: 1; }
-
-/* Terminal: mapa + Uber */
-.terminal { background: #e8f1f7; }
-.split { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; max-width: 1100px; margin: auto; }
-.map { width: 100%; height: 100%; min-height: 380px; border: 0; border-radius: var(--radius); background: #dce8ef; }
-.contact { background: #fff; padding: 28px; border-radius: var(--radius); border: 1px solid var(--line); }
-.contact h3 { margin-bottom: 8px; color: var(--navy); }
-.contact label { display: block; font-weight: 700; margin-top: 14px; font-size: 14px; }
-.contact input, .contact textarea { margin: 6px 0 4px; }
-.contact textarea { resize: vertical; min-height: 110px; }
-.contact .btn { margin-top: 16px; width: 100%; }
-.msg { margin-top: 12px; font-weight: 700; color: var(--ocean); min-height: 24px; }
-
-/* Exclusive */
-.exclusive { background: linear-gradient(135deg, #061d35, #075078); }
-.exclusive .title h2 { color: #fff; }
-.exclusive .title p { color: #c5dbea; }
-.plan { max-width: 440px; margin: auto; padding: 34px; border-radius: 20px; background: #fff; text-align: center; box-shadow: 0 14px 40px #00000040; }
-.tag { display: inline-block; background: #fff0de; color: var(--sun-dark); padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 700; }
-.plan h3 { font-size: 24px; margin: 14px 0 4px; color: var(--navy); }
-.price { font-family: var(--head); font-size: 40px; font-weight: 800; color: var(--ocean); margin: 8px 0 14px; }
-.price small { font-size: 15px; font-weight: 600; color: var(--muted); }
-.plan ul { list-style: none; text-align: left; margin: 20px 0 24px; }
-.plan li { padding: 11px 0 11px 28px; border-bottom: 1px solid #e4edf3; position: relative; }
-.plan li::before { content: "✓"; position: absolute; left: 4px; color: var(--ocean); font-weight: 800; }
-.plan .btn { width: 100%; }
-dialog { margin: auto; border: 0; border-radius: 16px; padding: 28px; width: min(92vw, 420px); }
-dialog::backdrop { background: #03203a99; }
-dialog h3 { margin-bottom: 6px; color: var(--navy); }
-dialog form { display: grid; gap: 10px; margin-top: 14px; }
-dialog input { padding: 13px; border: 1px solid var(--line); border-radius: 8px; font: 16px var(--body); }
-.row { display: flex; gap: 10px; }
-.row .btn { flex: 1; }
-
-/* Sobre */
-.about { background: var(--navy); color: #fff; text-align: center; }
-.about h2 { font-size: clamp(26px, 4vw, 34px); margin-bottom: 16px; }
-.about > p { max-width: 720px; margin: auto; line-height: 1.8; color: #d8e8f3; }
-.benefits { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; max-width: 1100px; margin: 36px auto 0; }
-.benefit { background: #ffffff14; padding: 24px; border-radius: 12px; text-align: left; }
-.benefit h3 { color: var(--turq); margin-bottom: 8px; font-size: 18px; }
-
-.contact-wrap { max-width: 640px; margin: auto; }
-footer { background: #041d33; color: #c5dbea; text-align: center; padding: 30px 8%; }
-footer h2 { color: #fff; font-size: 22px; }
-
-@media (max-width: 800px) {
-  .menu-btn { display: block; }
-  nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; background: var(--navy); padding: 8px 7% 16px; }
-  nav.open { display: flex; }
-  .form-grid { grid-template-columns: 1fr; }
-  .swap { justify-self: center; transform: rotate(90deg); }
-  .split { grid-template-columns: 1fr; }
-  .map { min-height: 300px; }
-  section { padding: 56px 6%; }
-  .hero { padding: 64px 7% 120px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  * { transition: none !important; }
-}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#viagens">Ir para o conteúdo</a>
@@ -157,12 +18,8 @@ footer h2 { color: #fff; font-size: 22px; }
     <a class="logo" href="#inicio">RotaMar<span>&amp;Tour</span></a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">☰</button>
     <nav id="menu" aria-label="Navegação principal">
-      <a href="#viagens">Viagens</a>
-      <a href="#turismo">Turismo</a>
-      <a href="#terminal">Terminal</a>
-      <a href="#exclusive">Exclusive</a>
-      <a href="#sobre">Sobre</a>
-      <a href="#contato">Contato</a>
+      <a href="#viagens">Viagens</a><a href="#tarifas">Tarifas</a><a href="#turismo">Turismo</a>
+      <a href="#terminal">Terminal</a><a href="#exclusive">Exclusive</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a>
     </nav>
   </div>
 </header>
@@ -178,29 +35,14 @@ footer h2 { color: #fff; font-size: 22px; }
     <div class="search">
       <h2>Encontre sua viagem</h2>
       <form class="form-grid" id="searchForm" novalidate>
-        <div class="field">
-          <label for="origin">Origem</label>
-          <select id="origin" required>
-            <option value="">Selecione</option>
-            <option>Salvador</option>
-            <option>Itaparica</option>
-            <option>Morro de São Paulo</option>
-          </select>
+        <div class="field"><label for="origin">Origem</label>
+          <select id="origin" required><option value="">Selecione</option><option>Salvador</option><option>Itaparica</option><option>Morro de São Paulo</option></select>
         </div>
         <button class="swap" type="button" id="swap" aria-label="Inverter origem e destino" title="Inverter">⇄</button>
-        <div class="field">
-          <label for="destination">Destino</label>
-          <select id="destination" required>
-            <option value="">Selecione</option>
-            <option>Salvador</option>
-            <option>Itaparica</option>
-            <option>Morro de São Paulo</option>
-          </select>
+        <div class="field"><label for="destination">Destino</label>
+          <select id="destination" required><option value="">Selecione</option><option>Salvador</option><option>Itaparica</option><option>Morro de São Paulo</option></select>
         </div>
-        <div class="field">
-          <label for="date">Data da viagem</label>
-          <input type="date" id="date" required>
-        </div>
+        <div class="field"><label for="date">Data da viagem</label><input type="date" id="date" required></div>
         <button class="btn" type="submit">Buscar viagens</button>
       </form>
       <div class="result" id="result" role="status" aria-live="polite"></div>
@@ -208,111 +50,71 @@ footer h2 { color: #fff; font-size: 22px; }
   </div>
 
   <section id="transportes">
-    <div class="title">
-      <h2>Opções de transporte</h2>
-      <p>Escolha a melhor maneira de chegar ao seu destino.</p>
-    </div>
+    <div class="title"><h2>Opções de transporte</h2><p>Escolha a melhor maneira de chegar ao seu destino.</p></div>
     <div class="cards">
-      <article class="card">
-        <img loading="lazy" src="https://images.unsplash.com/photo-1569263979104-865ab7cd8d13?auto=format&fit=crop&w=700&q=80" alt="Ferry boat navegando">
-        <div class="card-body">
-          <h3>Ferry boat</h3>
-          <p>Consulte travessias marítimas e organize sua viagem com antecedência.</p>
-          <a href="#viagens" class="btn alt">Consultar travessias</a>
-        </div>
+      <article class="card"><img loading="lazy" src="https://images.unsplash.com/photo-1569263979104-865ab7cd8d13?auto=format&fit=crop&w=700&q=80" alt="Ferry boat navegando">
+        <div class="card-body"><h3>Ferry boat</h3><p>Consulte as tarifas oficiais do Ferry Boat Salvador–Itaparica e planeje sua travessia.</p><a href="#tarifas" class="btn alt">Ver tarifas</a></div>
       </article>
-      <article class="card">
-        <img loading="lazy" src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=700&q=80" alt="Ônibus de viagem na estrada">
-        <div class="card-body">
-          <h3>Transporte terrestre</h3>
-          <p>Chegue ao terminal de carro por aplicativo e complete o seu percurso.</p>
-          <a href="#terminal" class="btn alt">Ver como chegar</a>
-        </div>
+      <article class="card"><img loading="lazy" src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=700&q=80" alt="Ônibus de viagem na estrada">
+        <div class="card-body"><h3>Transporte terrestre</h3><p>Chegue ao terminal de carro por aplicativo e complete o seu percurso.</p><a href="#terminal" class="btn alt">Ver como chegar</a></div>
       </article>
-      <article class="card">
-        <img loading="lazy" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=80" alt="Paisagem turística">
-        <div class="card-body">
-          <h3>Turismo</h3>
-          <p>Conheça lugares incríveis e planeje experiências inesquecíveis.</p>
-          <a href="#turismo" class="btn alt">Ver destinos</a>
-        </div>
+      <article class="card"><img loading="lazy" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=80" alt="Paisagem turística">
+        <div class="card-body"><h3>Turismo</h3><p>Conheça lugares incríveis e planeje experiências inesquecíveis.</p><a href="#turismo" class="btn alt">Ver destinos</a></div>
       </article>
     </div>
   </section>
 
-  <section id="turismo" style="background:#fff">
-    <div class="title">
-      <h2>Destinos em destaque</h2>
-      <p>Escolha um destino e já preencha a busca de viagem.</p>
+  <section id="tarifas" class="white-section">
+    <div class="title"><h2>Tarifas do Ferry Boat Salvador–Itaparica</h2><p>Valores oficiais da Agerba em vigor desde 6 de março de 2026 (Resolução nº 11/2026).</p></div>
+    <div class="tbl"><table><caption class="skip">Tarifas do Sistema Ferry-Boat por categoria</caption>
+      <thead><tr><th scope="col">Categoria</th><th scope="col">Dias úteis</th><th scope="col">Sáb., dom. e feriados</th></tr></thead>
+      <tbody id="tarifaTabela"></tbody>
+    </table></div>
+    <div class="notes">
+      <p><strong>* Tarifa estudantil:</strong> vale apenas no período letivo e em dias úteis.</p>
+      <p><strong>Tarifa Social:</strong> permite ida e volta pagando só a ida, no Terminal de Bom Despacho, de segunda a sábado (R$ 7,20 em dias úteis e R$ 9,50 aos sábados).</p>
+      <p>Embarque em Salvador pelo Terminal de São Joaquim e na ilha pelo Terminal de Bom Despacho. As tarifas são reajustadas todo ano, então confirme o valor atual antes de viajar.</p>
+      <p>Fonte: <a href="https://www.ba.gov.br/agerba/sites/site-agerba/files/2026-03/Res112026_0.pdf" target="_blank" rel="noopener">Resolução Agerba nº 11/2026</a> · <a href="https://www.ba.gov.br/agerba/noticias" target="_blank" rel="noopener">notícias da Agerba</a>.</p>
     </div>
+  </section>
+
+  <section id="turismo">
+    <div class="title"><h2>Destinos em destaque</h2><p>Escolha um destino e já preencha a busca de viagem.</p></div>
     <div class="cards">
-      <article class="card">
-        <img loading="lazy" src="https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=700&q=80" alt="Praia da Ilha de Itaparica">
-        <div class="card-body">
-          <h3>Ilha de Itaparica</h3>
-          <p>Paisagens, tranquilidade e a travessia mais próxima de Salvador.</p>
-          <button class="btn ghost" data-dest="Itaparica">Viajar para Itaparica</button>
-        </div>
+      <article class="card"><img loading="lazy" src="https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=700&q=80" alt="Praia da Ilha de Itaparica">
+        <div class="card-body"><h3>Ilha de Itaparica</h3><p>Paisagens, tranquilidade e a travessia mais próxima de Salvador.</p><button class="btn ghost" data-dest="Itaparica">Viajar para Itaparica</button></div>
       </article>
-      <article class="card">
-        <img loading="lazy" src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=700&q=80" alt="Praia paradisíaca">
-        <div class="card-body">
-          <h3>Morro de São Paulo</h3>
-          <p>Praias, natureza e experiências turísticas para o fim de semana.</p>
-          <button class="btn ghost" data-dest="Morro de São Paulo">Viajar para Morro</button>
-        </div>
+      <article class="card"><img loading="lazy" src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=700&q=80" alt="Praia paradisíaca">
+        <div class="card-body"><h3>Morro de São Paulo</h3><p>Praias, natureza e experiências turísticas para o fim de semana.</p><button class="btn ghost" data-dest="Morro de São Paulo">Viajar para Morro</button></div>
       </article>
-      <article class="card">
-        <div class="ph" aria-hidden="true">⛵</div>
-        <div class="card-body">
-          <h3>Salvador</h3>
-          <p>Ponto de partida das travessias e porta de entrada para o litoral baiano.</p>
-          <button class="btn ghost" data-dest="Salvador">Viajar para Salvador</button>
-        </div>
+      <article class="card"><div class="ph" aria-hidden="true">⛵</div>
+        <div class="card-body"><h3>Salvador</h3><p>Ponto de partida das travessias e porta de entrada para o litoral baiano.</p><button class="btn ghost" data-dest="Salvador">Viajar para Salvador</button></div>
       </article>
     </div>
   </section>
 
   <section class="terminal" id="terminal">
-    <div class="title">
-      <h2>Chegue ao terminal com facilidade</h2>
-      <p>Veja o Terminal Marítimo de São Joaquim no mapa e peça seu transporte.</p>
-    </div>
+    <div class="title"><h2>Chegue ao terminal com facilidade</h2><p>Veja o Terminal Marítimo de São Joaquim no mapa e peça seu transporte.</p></div>
     <div class="split">
-      <iframe class="map" title="Mapa do Terminal Marítimo de São Joaquim, Salvador" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-        src="https://www.google.com/maps?q=Terminal+Mar%C3%ADtimo+de+S%C3%A3o+Joaquim,+Salvador&amp;output=embed"></iframe>
+      <iframe class="map" title="Mapa do Terminal Marítimo de São Joaquim, Salvador" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Terminal+Mar%C3%ADtimo+de+S%C3%A3o+Joaquim,+Salvador&amp;output=embed"></iframe>
       <div class="contact">
-        <h3>🚘 Peça um Uber até o terminal</h3>
-        <p>Informe onde você está ou deixe em branco para usar sua localização atual.</p>
-        <label for="uberPickup">Ponto de embarque</label>
-        <input type="text" id="uberPickup" placeholder="Ex.: Shopping da Bahia">
-        <button class="btn" type="button" id="uberBtn">Abrir no Uber</button>
+        <h3>🚘 Peça um Uber até o terminal</h3><p>Digite onde você está ou use o GPS do seu aparelho.</p>
+        <label for="uberPickup">Ponto de embarque</label><input type="text" id="uberPickup" placeholder="Ex.: Shopping da Bahia">
+        <button class="btn ghost full-width spaced" type="button" id="gpsBtn">📍 Usar minha localização (GPS)</button>
+        <p class="hint">O navegador vai pedir sua permissão. Sua posição só é usada para montar o pedido e a distância até o terminal, e não é guardada.</p>
+        <button class="btn spaced" type="button" id="uberBtn">Abrir no Uber</button>
         <p class="msg" id="uberMessage" role="status"></p>
-        <a class="btn ghost" style="width:100%;text-align:center;margin-top:8px" target="_blank" rel="noopener"
-           href="https://www.google.com/maps/search/?api=1&amp;query=Terminal+Maritimo+de+Sao+Joaquim+Salvador">Abrir no Google Maps</a>
+        <a class="btn ghost full-width centered spaced" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Terminal+Maritimo+de+Sao+Joaquim+Salvador">Abrir no Google Maps</a>
       </div>
     </div>
   </section>
 
   <section class="exclusive" id="exclusive">
-    <div class="title">
-      <h2>RotaMar&amp;Tour Exclusive</h2>
-      <p>Mais benefícios, comodidade e economia nas suas viagens.</p>
-    </div>
-    <div class="plan">
-      <span class="tag">Plano mensal</span>
-      <h3>Exclusive</h3>
-      <p class="price">R$ 19,90 <small>/ mês</small></p>
+    <div class="title"><h2>RotaMar&amp;Tour Exclusive</h2><p>Mais benefícios, comodidade e economia nas suas viagens.</p></div>
+    <div class="plan"><span class="tag">Plano mensal</span><h3>Exclusive</h3><p class="price">R$ 19,90 <small>/ mês</small></p>
       <p>Uma experiência diferenciada em todas as suas viagens.</p>
-      <ul>
-        <li>Alertas personalizados de viagens</li>
-        <li>Planejamento avançado de trajetos</li>
-        <li>Ofertas e promoções exclusivas</li>
-        <li>Descontos com parceiros participantes</li>
-        <li>Suporte prioritário</li>
-      </ul>
-      <button class="btn" type="button" id="planBtn">Quero ser Exclusive</button>
-      <p class="msg" id="subscriptionMessage" role="status"></p>
+      <ul><li>Alertas personalizados de viagens</li><li>Planejamento avançado de trajetos</li><li>Ofertas e promoções exclusivas</li><li>Descontos com parceiros participantes</li><li>Suporte prioritário</li></ul>
+      <button class="btn" type="button" id="planBtn">Quero ser Exclusive</button><p class="msg" id="subscriptionMessage" role="status"></p>
     </div>
   </section>
 
@@ -328,125 +130,24 @@ footer h2 { color: #fff; font-size: 22px; }
   </section>
 
   <section id="contato">
-    <div class="title">
-      <h2>Fale conosco</h2>
-      <p>Envie uma mensagem para a nossa equipe.</p>
-    </div>
-    <div class="contact-wrap">
-      <form class="contact" id="contactForm">
-        <label for="name">Nome</label>
-        <input type="text" id="name" autocomplete="name" placeholder="Digite seu nome" required>
-        <label for="email">E-mail</label>
-        <input type="email" id="email" autocomplete="email" placeholder="Digite seu e-mail" required>
-        <label for="message">Mensagem</label>
-        <textarea id="message" placeholder="Como podemos ajudar?" required></textarea>
-        <button class="btn" type="submit">Enviar mensagem</button>
-        <p class="msg" id="contactMessage" role="status"></p>
-      </form>
-    </div>
+    <div class="title"><h2>Fale conosco</h2><p>Envie uma mensagem para a nossa equipe.</p></div>
+    <div class="contact-wrap"><form class="contact" id="contactForm">
+      <label for="name">Nome</label><input type="text" id="name" autocomplete="name" placeholder="Digite seu nome" required>
+      <label for="email">E-mail</label><input type="email" id="email" autocomplete="email" placeholder="Digite seu e-mail" required>
+      <label for="message">Mensagem</label><textarea id="message" placeholder="Como podemos ajudar?" required></textarea>
+      <button class="btn" type="submit">Enviar mensagem</button><p class="msg" id="contactMessage" role="status"></p>
+    </form></div>
   </section>
 </main>
 
 <dialog id="planDialog" aria-labelledby="planTitle">
-  <h3 id="planTitle">Quero ser Exclusive</h3>
-  <p>Deixe seu e-mail e avisamos quando o plano estiver disponível.</p>
-  <form id="planForm">
-    <input type="email" id="planEmail" placeholder="seu@email.com" aria-label="Seu e-mail" required>
-    <div class="row">
-      <button class="btn ghost" type="button" id="planCancel">Cancelar</button>
-      <button class="btn" type="submit">Avisar-me</button>
-    </div>
+  <h3 id="planTitle">Quero ser Exclusive</h3><p>Deixe seu e-mail e avisamos quando o plano estiver disponível.</p>
+  <form id="planForm"><input type="email" id="planEmail" placeholder="seu@email.com" aria-label="Seu e-mail" required>
+    <div class="row"><button class="btn ghost" type="button" id="planCancel">Cancelar</button><button class="btn" type="submit">Avisar-me</button></div>
   </form>
 </dialog>
 
-<footer>
-  <h2>RotaMar&amp;Tour</h2>
-  <p>Conectando destinos, aproximando pessoas.</p>
-  <p>© 2026 RotaMar&amp;Tour · Projeto acadêmico</p>
-</footer>
-
-<script>
-const $ = id => document.getElementById(id);
-
-// Menu mobile
-const menu = $('menu'), menuBtn = $('menuBtn');
-menuBtn.addEventListener('click', () => {
-  const open = menu.classList.toggle('open');
-  menuBtn.setAttribute('aria-expanded', open);
-});
-menu.addEventListener('click', e => { if (e.target.tagName === 'A') { menu.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); } });
-
-// Busca de viagens
-const origin = $('origin'), dest = $('destination'), date = $('date'), result = $('result');
-const today = new Date().toLocaleDateString('en-CA');
-date.min = today;
-date.value = today;
-
-function showResult(html, isError) {
-  result.className = 'result' + (isError ? ' error' : '');
-  result.style.display = 'block';
-  result.innerHTML = html;
-}
-
-$('swap').addEventListener('click', () => { [origin.value, dest.value] = [dest.value, origin.value]; });
-
-$('searchForm').addEventListener('submit', e => {
-  e.preventDefault();
-  if (!origin.value || !dest.value || !date.value) {
-    return showResult('Preencha origem, destino e data para buscar.', true);
-  }
-  if (origin.value === dest.value) {
-    return showResult('Origem e destino precisam ser diferentes.', true);
-  }
-  const when = new Date(date.value + 'T12:00:00').toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long' });
-  showResult(`
-    <h3>${origin.value} → ${dest.value}</h3>
-    <p>${when}</p>
-    <div class="times" aria-label="Horários de exemplo"><span>06:00</span><span>09:30</span><span>14:00</span><span>18:30</span></div>
-    <small>Horários ilustrativos (demonstração). A versão final deve consultar a fonte oficial da operadora.</small>
-  `);
-});
-
-// Botões de destino em destaque preenchem a busca
-document.querySelectorAll('[data-dest]').forEach(btn => btn.addEventListener('click', () => {
-  dest.value = btn.dataset.dest;
-  if (origin.value === dest.value) origin.value = '';
-  $('viagens').scrollIntoView({ behavior: 'smooth', block: 'center' });
-  origin.focus({ preventScroll: true });
-}));
-
-// Uber: abre o app/site com destino no terminal (e o embarque digitado, se houver)
-$('uberBtn').addEventListener('click', () => {
-  const pickup = $('uberPickup').value.trim();
-  const q = [
-    'action=setPickup',
-    pickup ? 'pickup[formatted_address]=' + encodeURIComponent(pickup) + '&pickup[nickname]=' + encodeURIComponent(pickup) : 'pickup=my_location',
-    'dropoff[latitude]=-12.9458',
-    'dropoff[longitude]=-38.5085',
-    'dropoff[nickname]=' + encodeURIComponent('Terminal Marítimo de São Joaquim'),
-    'dropoff[formatted_address]=' + encodeURIComponent('Salvador, Bahia, Brasil')
-  ].join('&');
-  $('uberMessage').textContent = 'Abrindo o Uber em uma nova aba…';
-  window.open('https://m.uber.com/ul/?' + q, '_blank', 'noopener');
-});
-
-// Plano Exclusive
-const dlg = $('planDialog');
-$('planBtn').addEventListener('click', () => dlg.showModal());
-$('planCancel').addEventListener('click', () => dlg.close());
-$('planForm').addEventListener('submit', e => {
-  e.preventDefault();
-  dlg.close();
-  $('subscriptionMessage').textContent = 'Pronto! Você está na lista de interesse do Exclusive.';
-  e.target.reset();
-});
-
-// Contato (demonstração)
-$('contactForm').addEventListener('submit', e => {
-  e.preventDefault();
-  $('contactMessage').textContent = 'Mensagem registrada (demonstração). Obrigado pelo contato!';
-  e.target.reset();
-});
-</script>
+<footer><h2>RotaMar&amp;Tour</h2><p>Conectando destinos, aproximando pessoas.</p><p>© 2026 RotaMar&amp;Tour · Projeto acadêmico</p></footer>
+<script src="script.js"></script>
 </body>
 </html>
