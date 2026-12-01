@@ -54,8 +54,6 @@ section{padding:72px 8%}
 .search .btn{grid-column:1/-1}
 .result{margin-top:18px;padding:16px 18px;border-radius:10px;background:#e9f7fc;border-left:5px solid var(--ocean);display:none}
 .result.error{background:#fff1e6;border-color:var(--sun)}
-.times{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.times span{background:#fff;border:1px solid var(--line);padding:5px 12px;border-radius:20px;font-weight:700}
 .result small{color:var(--muted)}
 
 /* Cartões e tarifas */
@@ -79,7 +77,7 @@ section{padding:72px 8%}
 .fares div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px}
 .fares strong{display:block;font-family:var(--head);font-size:20px;color:var(--navy)}
 
-/* Terminal, mapa e formulário */
+/* Terminal, mapa e formulários */
 .hint{font-size:13px;color:var(--muted);margin-top:6px}
 .terminal{background:#e8f1f7}
 .split{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;max-width:1100px;margin:auto}
@@ -140,3 +138,31 @@ footer h2{color:#fff;font-size:22px}
  html{scroll-behavior:auto}
  *{transition:none!important}
 }
+
+/* RotaMar&Tour - Cadastro, login e painéis */
+nav a.auth-link{background:var(--sun);color:#1d1100}
+nav a.auth-link:hover{background:#ffa143}
+
+#authDialog{max-height:90vh;position:relative}
+#authDialog.wide{width:min(94vw,720px)}
+.auth-fechar{position:absolute;top:10px;right:14px;background:none;border:0;font-size:28px;line-height:1;cursor:pointer;color:var(--muted)}
+.auth-tabs{display:flex;gap:6px;margin-top:12px}
+.auth-tabs button{flex:1;padding:9px;border:1px solid var(--line);background:#fff;border-radius:8px;font:700 14px var(--body);cursor:pointer;color:var(--ink)}
+.auth-tabs button.on{background:var(--ocean);border-color:var(--ocean);color:#fff}
+#authForm label{font-weight:700;font-size:14px}
+#authForm .btn{margin-top:4px}
+.auth-dica{font-size:13px;color:var(--muted)}
+
+.auth-dados{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:10px 0 6px}
+.auth-dados dt{font-weight:700}
+#authDialog h4{margin:18px 0 8px;color:var(--navy);font-family:var(--head);font-size:16px}
+.auth-tabela{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.auth-tabela table{width:100%;border-collapse:collapse;min-width:520px;font-size:14px}
+.auth-tabela th,.auth-tabela td{padding:8px 10px;text-align:left;border-bottom:1px solid #e4edf3}
+.auth-tabela thead th{background:#e9f7fc;color:var(--navy)}
+.auth-tabela tr:last-child td{border-bottom:0}
+.auth-rm{background:none;border:1px solid var(--sun);color:var(--sun-dark);border-radius:6px;padding:4px 10px;font:700 13px var(--body);cursor:pointer}
+.auth-rm:hover{background:#fff0de}
+.auth-msgs{list-style:none;display:grid;gap:8px;font-size:14px}
+.auth-msgs li{background:var(--bg);border-radius:8px;padding:10px 12px}
+#authDialog .row{margin-top:20px}
