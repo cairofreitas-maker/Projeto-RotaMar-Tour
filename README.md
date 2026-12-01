@@ -101,7 +101,7 @@ Este é um protótipo para fins de estudo:
 
 ## Autoria
 
-Projeto acadêmico desenvolvido por **[seu nome / equipe]**.
+Projeto acadêmico desenvolvido por **[Cairo/ Equipe Senai]**.
 
 ---
 
